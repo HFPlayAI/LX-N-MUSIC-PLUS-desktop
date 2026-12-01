@@ -347,7 +347,11 @@ const getIconPath = (id: number) => {
     ? global.lx.theme.shouldUseDarkColors
       ? themeList[0] : themeList[2]
     : themeList.find(item => item.id === id) ?? themeList[0]
-  return path.join(global.staticPath, 'images/tray', theme.fileName + (isWin ? '.ico' : '.png'))
+  // LX-N: Windows 下强制用黑色图标。白色模板图标（trayTemplate / id 0）在系统托盘的浅色背景上
+  // 是白色半透明，看起来完全透明不可见；无论配置写的是 0 / auto / 其他无效值，一律回退到 tray_black。
+  let fileName = theme.fileName
+  if (isWin && (fileName === 'trayTemplate' || !fileName)) fileName = 'tray_black'
+  return path.join(global.staticPath, 'images/tray', fileName + (isWin ? '.ico' : '.png'))
 }
 
 export const createTray = () => {
