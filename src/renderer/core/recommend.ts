@@ -9,6 +9,7 @@ import { deduplicationList } from '@renderer/utils'
 import { getListMusics, setTempList } from '@renderer/store/list/action'
 import { tempListMeta } from '@renderer/store/list/state'
 import { getListDetail as getPlaylistDetail } from '@renderer/store/songList/action'
+import { getListDetail as getBoardDetail } from '@renderer/store/leaderboard/action'
 import { playMusicInfo, playInfo } from '@renderer/store/player/state'
 import { hasDislike } from '@renderer/core/dislikeList'
 import { assertApiSupport } from '@renderer/store/utils'
@@ -592,7 +593,18 @@ export const getDailyMix = async(isRefresh = false): Promise<Music[]> => {
       if (cached?.date == today && cached.list?.length) return cached.list
     } catch {}
   }
-  const list = await generate({ count: DAILY_COUNT, artistCount: 8, seedCount: 4, maxPerArtist: 2, discoverySeedCount: 4, similarArtistCount: 3 })
+  let list = await generate({ count: DAILY_COUNT, artistCount: 8, seedCount: 4, maxPerArtist: 2, discoverySeedCount: 4, similarArtistCount: 3 })
+  // LX-N: 新用户无听歌历史时 generate 返回空，首页就没有每日推荐卡片。
+  // 兜底取网易云热歌榜前 DAILY_COUNT 首，保证首次启动也有每日推荐 + 电台卡片。
+  if (!list.length) {
+    try {
+      const boardId = assertApiSupport('wy') ? 'wy__3778678' : 'kw__16'
+      const board = await getBoardDetail(boardId, 1)
+      list = (board?.list ?? []).slice(0, DAILY_COUNT).map(m => toNewMusicInfo(m)) as Music[]
+    } catch (err) {
+      console.log('每日推荐兜底（热歌榜）加载失败', err)
+    }
+  }
   if (list.length) {
     try {
       localStorage.setItem(DAILY_KEY, JSON.stringify({ date: today, list }))
