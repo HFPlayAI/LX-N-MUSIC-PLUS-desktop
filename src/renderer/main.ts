@@ -1,0 +1,84 @@
+import '@common/error'
+import { createApp } from 'vue'
+
+import './core/globalData'
+
+import '@renderer/event'
+
+// Components
+import mountComponents from './components'
+
+// Plugins
+import initPlugins from './plugins'
+import { i18nPlugin } from './plugins/i18n'
+
+import App from './App.vue'
+import router from './router'
+// import store from './store'
+
+
+import { getSetting, updateSetting } from './utils/ipc'
+import { langList } from '@root/lang'
+import type { I18n } from '@root/lang/i18n'
+
+import { initSetting } from './store/setting'
+// LX-N: 启动时自动恢复网易云登录状态（否则每次重启都要手动点刷新信息）
+import { initWyUser } from './store/user/action'
+// import { bubbleCursor } from './utils/cursor-effects/bubbleCursor'
+
+import './worker'
+import { saveViewPrevState } from './utils/data'
+
+// LX-N: 路由滚动位置记忆（返回时恢复到原滚动位置）
+import './core/scrollMemory'
+
+// sync(store, router)
+
+router.afterEach((to) => {
+  if (to.path != '/songList/detail') {
+    saveViewPrevState({
+      url: to.path,
+      query: { ...to.query },
+    })
+  }
+})
+
+void getSetting().then(setting => {
+  // window.lx.appSetting = setting
+  // Set language automatically
+  if (!setting['common.langId'] || !window.i18n.availableLocales.includes(setting['common.langId'])) {
+    let langId: I18n['locale'] | null = null
+    const locale = window.navigator.language.toLocaleLowerCase() as I18n['locale']
+    if (window.i18n.availableLocales.includes(locale)) {
+      langId = locale
+    } else if (/^zh-(tw|hk|mo|hant)/.test(locale)) {
+      langId = 'zh-tw'
+    } else {
+      // the same language in another country (de-at, pt-pt, es-mx...)
+      const prefix = locale.split('-')[0]
+      langId = langList.find(lang => lang.locale.split('-')[0] == prefix)?.locale ?? 'en-us'
+    }
+    setting['common.langId'] = langId
+    void updateSetting({ 'common.langId': langId })
+    console.log('Set lang', setting['common.langId'])
+  }
+  window.setLang(setting['common.langId'])
+  window.i18n.setLanguage(setting['common.langId'])
+
+
+  // store.commit('setSetting', setting)
+  initSetting(setting)
+  // LX-N: 用已保存的 cookie 自动恢复网易云 uid/喜欢列表/歌单等
+  void initWyUser()
+
+  const app = createApp(App)
+  app
+    .use(router)
+    // .use(store)
+    .use(i18nPlugin)
+  initPlugins(app)
+  mountComponents(app)
+  app.mount('#root')
+})
+
+// bubbleCursor()
