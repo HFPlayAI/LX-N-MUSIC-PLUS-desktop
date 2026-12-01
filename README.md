@@ -1,5 +1,20 @@
 # LX-N Music Plus (Desktop)
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/1.jpg" width="440"></td>
+    <td align="center"><img src="docs/screenshots/2.jpg" width="440"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/3.jpg" width="440"></td>
+    <td align="center"><img src="docs/screenshots/4.jpg" width="440"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/5.jpg" width="440"></td>
+    <td align="center"><img src="docs/screenshots/6.jpg" width="440"></td>
+  </tr>
+</table>
+
 Windows 桌面音乐播放器。基于上游 [dlvkz/lx-music-plus](https://github.com/dlvkz/lx-music-plus) 深度定制优化，功能上与原版 [lyswhut/lx-music-desktop（洛雪音乐助手）](https://github.com/lyswhut/lx-music-desktop) 保持兼容。
 
 本仓库的默认设置为发布者调校后的配置，安装或解压后启动即为推荐状态，无需逐项设置。
