@@ -1,5 +1,4 @@
-// The repository of LX Music+ (an unofficial fork of LX Music by lyswhut, the desktop and the mobile app): its
-// releases, issues, update info
-export const REPO_OWNER = 'dlvkz'
-export const REPO_NAME = 'lx-music-plus'
+// LX-N: 本项目仓库（ releases / issues / 更新检查均指向它）
+export const REPO_OWNER = 'HFPlayAI'
+export const REPO_NAME = 'LX-N-MUSIC-PLUS-desktop'
 export const REPO = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
