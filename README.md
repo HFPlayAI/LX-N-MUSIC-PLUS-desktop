@@ -15,17 +15,7 @@
   </tr>
 </table>
 
-Windows 桌面音乐播放器。基于上游 [dlvkz/lx-music-plus](https://github.com/dlvkz/lx-music-plus) 深度定制优化，功能上与原版 [lyswhut/lx-music-desktop（洛雪音乐助手）](https://github.com/lyswhut/lx-music-desktop) 保持兼容。
-
-本仓库的默认设置为发布者调校后的配置，安装或解压后启动即为推荐状态，无需逐项设置。
-
-## 与上游 / 原版的关系
-
-| 项目 | 说明 |
-|---|---|
-| [lyswhut/lx-music-desktop](https://github.com/lyswhut/lx-music-desktop) | 原版洛雪音乐助手，本项目的功能基线 |
-| [dlvkz/lx-music-plus](https://github.com/dlvkz/lx-music-plus) | 上游增强版，本项目的直接代码来源 |
-| **本仓库（LX-N Music Plus）** | 在上游基础上移植 LX-N 安卓端的多项能力，并针对国内使用与列表观感做系统改造 |
+LX MUSIC PLUS 是一个Windows 桌面音乐播放器音乐播放器：全新界面，深度美化，丰富歌曲数据库内容，合并优质源、网易云账号体系、本地音乐支持。如果你正在使用LX系列的Windows播放器，我建议你下载使用一下试试
 
 ## 功能
 - 深度重写美观界面UI，
@@ -86,6 +76,9 @@ Windows 桌面音乐播放器。基于上游 [dlvkz/lx-music-plus](https://githu
 - **绿色包**（7z x64）：解压即用，免安装
 
 两个包使用同一套默认设置。
+## 感谢说明
+| [lyswhut/lx-music-desktop](https://github.com/lyswhut/lx-music-desktop) | 原作者 |
+| [dlvkz/lx-music-plus](https://github.com/dlvkz/lx-music-plus) | 上游 |
 
 ## Build
 
