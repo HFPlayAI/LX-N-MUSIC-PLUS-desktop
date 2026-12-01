@@ -165,7 +165,8 @@ const defaultSetting: LX.AppSetting = {
 
   'tray.enable': false,
   // 'tray.isToTray': false,
-  'tray.themeId': 0,
+  // LX-N: 默认用「黑色」托盘图标（与软件黑白图标一致；白色在浅色托盘看不见、原色是绿色不匹配）
+  'tray.themeId': 2,
 
   'sync.mode': 'server',
   'sync.enable': false,
