@@ -2,6 +2,7 @@
   <Container padding>
     <Pic />
     <PlayInfo />
+    <common-wy-stats-btns />
     <MiniPlayProgress />
     <ControlBtns />
     <PlayBtns />
