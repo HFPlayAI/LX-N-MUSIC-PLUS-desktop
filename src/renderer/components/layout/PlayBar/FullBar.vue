@@ -5,6 +5,7 @@
     </div>
     <Pic />
     <PlayInfo />
+    <common-wy-stats-btns />
     <Times />
     <ControlBtns />
     <PlayBtns />
