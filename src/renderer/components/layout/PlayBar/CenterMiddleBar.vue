@@ -3,6 +3,7 @@
     <template #left>
       <Pic />
       <PlayInfo />
+      <common-wy-stats-btns />
     </template>
     <template #right>
       <div :class="$style.progress">
