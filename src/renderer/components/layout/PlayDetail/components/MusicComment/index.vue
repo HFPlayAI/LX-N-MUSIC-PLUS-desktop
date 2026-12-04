@@ -121,6 +121,9 @@ export default {
   mounted() {
     this.setWidth()
     window.addEventListener('resize', this.setWidth)
+    // LX-N: 播放栏评论按钮会同时打开详情页和评论面板，组件挂载时 show 已是 true，
+    // watch 不会触发，需在这里补一次初始化，否则显示「不支持获取评论」
+    if (this.show) this.handleShowComment()
   },
   beforeUnmount() {
     window.removeEventListener('resize', this.setWidth)
