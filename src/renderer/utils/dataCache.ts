@@ -45,3 +45,11 @@ export const setCache = (key: string, data: unknown) => {
   entries[key] = { time: Date.now(), data }
   save()
 }
+
+/** LX-N: 删除缓存条目（网易云取消喜欢后刷新歌单用） */
+export const removeCache = (key: string) => {
+  if (!(key in entries)) return
+  // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+  delete entries[key]
+  save()
+}
