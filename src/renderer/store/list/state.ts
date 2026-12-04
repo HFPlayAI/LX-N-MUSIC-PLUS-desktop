@@ -33,7 +33,9 @@ export {
 
 // (its id is kept between runs: what it was made from, the radio...)
 export const TEMP_LIST_ID_KEY = 'lx_temp_list_id'
-export const tempListMeta = {
+// LX-N: 用 reactive 包装，播放模式按钮的 isRadio computed 依赖它——普通对象时切换歌单后
+// computed 不会重算，导致「电台锁定」状态残留，切到其他歌单仍无法切换播放模式
+export const tempListMeta = reactive({
   id: (() => {
     try {
       return localStorage.getItem(TEMP_LIST_ID_KEY) ?? ''
@@ -41,7 +43,7 @@ export const tempListMeta = {
       return ''
     }
   })(),
-}
+})
 
 
 // export const userLists: LX.List.UserListInfo[] = window.lxData.userLists = reactive([])
