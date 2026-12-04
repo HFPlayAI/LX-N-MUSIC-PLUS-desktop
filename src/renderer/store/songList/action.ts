@@ -1,4 +1,4 @@
-import { getCache, setCache } from '@renderer/utils/dataCache'
+import { getCache, setCache, removeCache } from '@renderer/utils/dataCache'
 import { getSecondaryPlaylist, isSecondarySource } from '@renderer/utils/secondarySources'
 // sets the requests of the secondary sources (through node)
 import '@renderer/utils/secondaryAudio'
@@ -69,6 +69,21 @@ export const setSelectListInfo = (info: ListInfoItem) => {
   selectListInfo.play_count = info.play_count
   selectListInfo.source = info.source
 }
+/**
+ * LX-N: 删除某个歌单的所有分页详情缓存（网易云取消喜欢后需要刷新「我喜欢的音乐」）
+ */
+export const removeListDetailCache = (id: string, source: LX.OnlineSource) => {
+  const prefix = `sdetail__${source}__${id}__`
+  for (const key of cache.keys()) {
+    if (key.startsWith(prefix)) cache.delete(key)
+  }
+  // 同步清掉本地持久化的详情缓存（第一页单独存了一份）
+  removeCache(CACHE_PREFIX + `sdetail__${source}__${id}`)
+  // 关键：若当前正显示该歌单，清掉 key 让 getAndSetListDetail 不命中「同 key 直接返回」，
+  // 切走再回来会重新拉取（否则列表一直显示取消喜欢前的旧歌曲）
+  if (listDetailInfo.id == id && listDetailInfo.source == source) listDetailInfo.key = null
+}
+
 export const clearListDetail = () => {
   listDetailInfo.list = []
   listDetailInfo.id = ''
