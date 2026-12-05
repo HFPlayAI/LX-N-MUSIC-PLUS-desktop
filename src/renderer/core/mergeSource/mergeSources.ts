@@ -36,6 +36,8 @@ export const getSpeedLimit = (): number => {
 }
 const PROBE_TIMEOUT_MS = 6000
 const INIT_TIMEOUT_MS = 8000
+/** LX-N: 试听版阈值——音频时长低于该秒数视为试听片段，不算合格音源 */
+const PREVIEW_DURATION_LIMIT_SEC = 60
 
 export const PLATFORM_LABELS: Record<MergePlatform, string> = {
   wy: '网易云', tx: 'QQ音乐', kw: '酷我', kg: '酷狗',
@@ -131,6 +133,35 @@ const switchTo = async(id: string): Promise<boolean> => {
   return ok
 }
 
+/**
+ * LX-N: 用 HTML5 Audio 加载音频元数据拿到真实时长（秒）。
+ * 只请求 metadata，不下载/播放整首；超时或跨域失败返回 null（保守放行，避免误杀正常源）。
+ */
+const probeAudioDuration = async(url: string, timeoutMs = 4000): Promise<number | null> => new Promise(resolve => {
+  let settled = false
+  const finish = (v: number | null) => {
+    if (settled) return
+    settled = true
+    clearTimeout(timer)
+    audio.removeAttribute('src')
+    audio.load()
+    resolve(v)
+  }
+  const audio = new Audio()
+  const timer = setTimeout(() => { finish(null) }, timeoutMs)
+  audio.preload = 'metadata'
+  audio.onloadedmetadata = () => {
+    const d = audio.duration
+    finish(Number.isFinite(d) && d > 0 ? d : null)
+  }
+  audio.onerror = () => { finish(null) }
+  try {
+    audio.src = url
+  } catch {
+    finish(null)
+  }
+})
+
 const probePlatform = async(platform: MergePlatform, quality: LX.Quality, song: ProbePick): Promise<{ ok: boolean, ms: number, error?: string }> => {
   const api = getApis()[platform]
   if (!api?.getMusicUrl) return { ok: false, ms: 0, error: '该源未声明此平台' }
@@ -144,6 +175,11 @@ const probePlatform = async(platform: MergePlatform, quality: LX.Quality, song: 
     const url = result?.url
     const ms = Date.now() - start
     if (typeof url !== 'string' || !/^https?:/.test(url)) return { ok: false, ms, error: '返回的链接非法' }
+    // LX-N: 排除 30 秒试听版——拿到真实音频时长，明显偏短的判为不合格
+    const duration = await probeAudioDuration(url)
+    if (duration != null && duration < PREVIEW_DURATION_LIMIT_SEC) {
+      return { ok: false, ms, error: `试听版（仅 ${Math.round(duration)} 秒）` }
+    }
     return { ok: true, ms }
   } catch (err) {
     return { ok: false, ms: Date.now() - start, error: err instanceof Error ? err.message : String(err) }
