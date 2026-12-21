@@ -39,6 +39,7 @@ import { setPowerSaveBlocker } from '@renderer/core/player/utils'
 import usePreloadNextMusic from './usePreloadNextMusic'
 import usePlayHistory from './usePlayHistory'
 import useListenStats from './useListenStats'
+import { useWyScrobble } from '@renderer/core/wyScrobble'
 import { initLibraryImport } from '@renderer/core/libraryImport'
 import { appSetting, updateSetting } from '@renderer/store/setting'
 
@@ -60,6 +61,7 @@ export default () => {
   usePreloadNextMusic()
   usePlayHistory()
   useListenStats()
+  useWyScrobble()
   // the app resumes where it was (the position of the song too): on once for the installs made when it was off
   try {
     if (!localStorage.getItem(RESUME_FLAG_KEY)) {

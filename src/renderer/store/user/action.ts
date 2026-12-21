@@ -1,6 +1,7 @@
 import { userState, type FollowedArtistInfo, type SubscribedAlbumInfo, type SubscribedPlaylistInfo, type UserPlaylistInfo } from './state'
 import musicSdk from '@renderer/utils/musicSdk'
 import { appSetting } from '@renderer/store/setting'
+import { removeListDetailCache } from '@renderer/store/songList/action'
 
 export const setWyUid = (uid: string | null) => {
   userState.wy_uid = uid
@@ -74,7 +75,11 @@ export const toggleWyLikedSong = async(songId: string | number, like: boolean) =
   await musicSdk.wy.user.likeSong(songId, like)
   const id = String(songId)
   if (like) userState.wy_liked_song_ids.add(id)
-  else userState.wy_liked_song_ids.delete(id)
+  else {
+    userState.wy_liked_song_ids.delete(id)
+    // LX-N: 清除「我喜欢的音乐」歌单详情缓存，否则取消喜欢后列表仍显示该歌曲，要重启才刷新
+    if (userState.wy_liked_playlist_id) removeListDetailCache(userState.wy_liked_playlist_id, 'wy')
+  }
 }
 
 export const setWyFollowedArtists = (artists: FollowedArtistInfo[]) => {

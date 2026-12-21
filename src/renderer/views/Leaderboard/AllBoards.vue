@@ -257,7 +257,10 @@ const openBoard = (item) => {
   gap: 8px;
   border-radius: 8px;
   // (like the menus of the app)
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
   box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
 }
 .separator {

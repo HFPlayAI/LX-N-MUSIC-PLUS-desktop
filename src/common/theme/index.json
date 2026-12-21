@@ -1,5 +1,264 @@
 [
   {
+    "id": "highlight_glass",
+    "name": "高亮玻璃",
+    "isDark": true,
+    "isDarkFont": false,
+    "isCustom": false,
+    "config": {
+      "themeColors": {
+        "--color-primary": "rgb(190, 190, 190)",
+        "--color-primary-dark-100": "rgb(203,203,203)",
+        "--color-primary-dark-100-alpha-100": "rgba(203, 203, 203, 0.90)",
+        "--color-primary-alpha-100": "rgba(190, 190, 190, 0.90)",
+        "--color-primary-dark-100-alpha-200": "rgba(203, 203, 203, 0.80)",
+        "--color-primary-alpha-200": "rgba(190, 190, 190, 0.80)",
+        "--color-primary-dark-100-alpha-300": "rgba(203, 203, 203, 0.70)",
+        "--color-primary-alpha-300": "rgba(190, 190, 190, 0.70)",
+        "--color-primary-dark-100-alpha-400": "rgba(203, 203, 203, 0.60)",
+        "--color-primary-alpha-400": "rgba(190, 190, 190, 0.60)",
+        "--color-primary-dark-100-alpha-500": "rgba(203, 203, 203, 0.50)",
+        "--color-primary-alpha-500": "rgba(190, 190, 190, 0.50)",
+        "--color-primary-dark-100-alpha-600": "rgba(203, 203, 203, 0.40)",
+        "--color-primary-alpha-600": "rgba(190, 190, 190, 0.40)",
+        "--color-primary-dark-100-alpha-700": "rgba(203, 203, 203, 0.30)",
+        "--color-primary-alpha-700": "rgba(190, 190, 190, 0.30)",
+        "--color-primary-dark-100-alpha-800": "rgba(203, 203, 203, 0.20)",
+        "--color-primary-alpha-800": "rgba(190, 190, 190, 0.20)",
+        "--color-primary-dark-100-alpha-900": "rgba(203, 203, 203, 0.10)",
+        "--color-primary-alpha-900": "rgba(190, 190, 190, 0.10)",
+        "--color-primary-dark-200": "rgb(213,213,213)",
+        "--color-primary-dark-200-alpha-100": "rgba(213, 213, 213, 0.90)",
+        "--color-primary-dark-200-alpha-200": "rgba(213, 213, 213, 0.80)",
+        "--color-primary-dark-200-alpha-300": "rgba(213, 213, 213, 0.70)",
+        "--color-primary-dark-200-alpha-400": "rgba(213, 213, 213, 0.60)",
+        "--color-primary-dark-200-alpha-500": "rgba(213, 213, 213, 0.50)",
+        "--color-primary-dark-200-alpha-600": "rgba(213, 213, 213, 0.40)",
+        "--color-primary-dark-200-alpha-700": "rgba(213, 213, 213, 0.30)",
+        "--color-primary-dark-200-alpha-800": "rgba(213, 213, 213, 0.20)",
+        "--color-primary-dark-200-alpha-900": "rgba(213, 213, 213, 0.10)",
+        "--color-primary-dark-300": "rgb(221,221,221)",
+        "--color-primary-dark-300-alpha-100": "rgba(221, 221, 221, 0.90)",
+        "--color-primary-dark-300-alpha-200": "rgba(221, 221, 221, 0.80)",
+        "--color-primary-dark-300-alpha-300": "rgba(221, 221, 221, 0.70)",
+        "--color-primary-dark-300-alpha-400": "rgba(221, 221, 221, 0.60)",
+        "--color-primary-dark-300-alpha-500": "rgba(221, 221, 221, 0.50)",
+        "--color-primary-dark-300-alpha-600": "rgba(221, 221, 221, 0.40)",
+        "--color-primary-dark-300-alpha-700": "rgba(221, 221, 221, 0.30)",
+        "--color-primary-dark-300-alpha-800": "rgba(221, 221, 221, 0.20)",
+        "--color-primary-dark-300-alpha-900": "rgba(221, 221, 221, 0.10)",
+        "--color-primary-dark-400": "rgb(228,228,228)",
+        "--color-primary-dark-400-alpha-100": "rgba(228, 228, 228, 0.90)",
+        "--color-primary-dark-400-alpha-200": "rgba(228, 228, 228, 0.80)",
+        "--color-primary-dark-400-alpha-300": "rgba(228, 228, 228, 0.70)",
+        "--color-primary-dark-400-alpha-400": "rgba(228, 228, 228, 0.60)",
+        "--color-primary-dark-400-alpha-500": "rgba(228, 228, 228, 0.50)",
+        "--color-primary-dark-400-alpha-600": "rgba(228, 228, 228, 0.40)",
+        "--color-primary-dark-400-alpha-700": "rgba(228, 228, 228, 0.30)",
+        "--color-primary-dark-400-alpha-800": "rgba(228, 228, 228, 0.20)",
+        "--color-primary-dark-400-alpha-900": "rgba(228, 228, 228, 0.10)",
+        "--color-primary-dark-500": "rgb(233,233,233)",
+        "--color-primary-dark-500-alpha-100": "rgba(233, 233, 233, 0.90)",
+        "--color-primary-dark-500-alpha-200": "rgba(233, 233, 233, 0.80)",
+        "--color-primary-dark-500-alpha-300": "rgba(233, 233, 233, 0.70)",
+        "--color-primary-dark-500-alpha-400": "rgba(233, 233, 233, 0.60)",
+        "--color-primary-dark-500-alpha-500": "rgba(233, 233, 233, 0.50)",
+        "--color-primary-dark-500-alpha-600": "rgba(233, 233, 233, 0.40)",
+        "--color-primary-dark-500-alpha-700": "rgba(233, 233, 233, 0.30)",
+        "--color-primary-dark-500-alpha-800": "rgba(233, 233, 233, 0.20)",
+        "--color-primary-dark-500-alpha-900": "rgba(233, 233, 233, 0.10)",
+        "--color-primary-dark-600": "rgb(237,237,237)",
+        "--color-primary-dark-600-alpha-100": "rgba(237, 237, 237, 0.90)",
+        "--color-primary-dark-600-alpha-200": "rgba(237, 237, 237, 0.80)",
+        "--color-primary-dark-600-alpha-300": "rgba(237, 237, 237, 0.70)",
+        "--color-primary-dark-600-alpha-400": "rgba(237, 237, 237, 0.60)",
+        "--color-primary-dark-600-alpha-500": "rgba(237, 237, 237, 0.50)",
+        "--color-primary-dark-600-alpha-600": "rgba(237, 237, 237, 0.40)",
+        "--color-primary-dark-600-alpha-700": "rgba(237, 237, 237, 0.30)",
+        "--color-primary-dark-600-alpha-800": "rgba(237, 237, 237, 0.20)",
+        "--color-primary-dark-600-alpha-900": "rgba(237, 237, 237, 0.10)",
+        "--color-primary-dark-700": "rgb(241,241,241)",
+        "--color-primary-dark-700-alpha-100": "rgba(241, 241, 241, 0.90)",
+        "--color-primary-dark-700-alpha-200": "rgba(241, 241, 241, 0.80)",
+        "--color-primary-dark-700-alpha-300": "rgba(241, 241, 241, 0.70)",
+        "--color-primary-dark-700-alpha-400": "rgba(241, 241, 241, 0.60)",
+        "--color-primary-dark-700-alpha-500": "rgba(241, 241, 241, 0.50)",
+        "--color-primary-dark-700-alpha-600": "rgba(241, 241, 241, 0.40)",
+        "--color-primary-dark-700-alpha-700": "rgba(241, 241, 241, 0.30)",
+        "--color-primary-dark-700-alpha-800": "rgba(241, 241, 241, 0.20)",
+        "--color-primary-dark-700-alpha-900": "rgba(241, 241, 241, 0.10)",
+        "--color-primary-dark-800": "rgb(244,244,244)",
+        "--color-primary-dark-800-alpha-100": "rgba(244, 244, 244, 0.90)",
+        "--color-primary-dark-800-alpha-200": "rgba(244, 244, 244, 0.80)",
+        "--color-primary-dark-800-alpha-300": "rgba(244, 244, 244, 0.70)",
+        "--color-primary-dark-800-alpha-400": "rgba(244, 244, 244, 0.60)",
+        "--color-primary-dark-800-alpha-500": "rgba(244, 244, 244, 0.50)",
+        "--color-primary-dark-800-alpha-600": "rgba(244, 244, 244, 0.40)",
+        "--color-primary-dark-800-alpha-700": "rgba(244, 244, 244, 0.30)",
+        "--color-primary-dark-800-alpha-800": "rgba(244, 244, 244, 0.20)",
+        "--color-primary-dark-800-alpha-900": "rgba(244, 244, 244, 0.10)",
+        "--color-primary-dark-900": "rgb(246,246,246)",
+        "--color-primary-dark-900-alpha-100": "rgba(246, 246, 246, 0.90)",
+        "--color-primary-dark-900-alpha-200": "rgba(246, 246, 246, 0.80)",
+        "--color-primary-dark-900-alpha-300": "rgba(246, 246, 246, 0.70)",
+        "--color-primary-dark-900-alpha-400": "rgba(246, 246, 246, 0.60)",
+        "--color-primary-dark-900-alpha-500": "rgba(246, 246, 246, 0.50)",
+        "--color-primary-dark-900-alpha-600": "rgba(246, 246, 246, 0.40)",
+        "--color-primary-dark-900-alpha-700": "rgba(246, 246, 246, 0.30)",
+        "--color-primary-dark-900-alpha-800": "rgba(246, 246, 246, 0.20)",
+        "--color-primary-dark-900-alpha-900": "rgba(246, 246, 246, 0.10)",
+        "--color-primary-dark-1000": "rgb(248,248,248)",
+        "--color-primary-dark-1000-alpha-100": "rgba(248, 248, 248, 0.90)",
+        "--color-primary-dark-1000-alpha-200": "rgba(248, 248, 248, 0.80)",
+        "--color-primary-dark-1000-alpha-300": "rgba(248, 248, 248, 0.70)",
+        "--color-primary-dark-1000-alpha-400": "rgba(248, 248, 248, 0.60)",
+        "--color-primary-dark-1000-alpha-500": "rgba(248, 248, 248, 0.50)",
+        "--color-primary-dark-1000-alpha-600": "rgba(248, 248, 248, 0.40)",
+        "--color-primary-dark-1000-alpha-700": "rgba(248, 248, 248, 0.30)",
+        "--color-primary-dark-1000-alpha-800": "rgba(248, 248, 248, 0.20)",
+        "--color-primary-dark-1000-alpha-900": "rgba(248, 248, 248, 0.10)",
+        "--color-primary-light-100": "rgb(171,171,171)",
+        "--color-primary-light-100-alpha-100": "rgba(171, 171, 171, 0.90)",
+        "--color-primary-light-100-alpha-200": "rgba(171, 171, 171, 0.80)",
+        "--color-primary-light-100-alpha-300": "rgba(171, 171, 171, 0.70)",
+        "--color-primary-light-100-alpha-400": "rgba(171, 171, 171, 0.60)",
+        "--color-primary-light-100-alpha-500": "rgba(171, 171, 171, 0.50)",
+        "--color-primary-light-100-alpha-600": "rgba(171, 171, 171, 0.40)",
+        "--color-primary-light-100-alpha-700": "rgba(171, 171, 171, 0.30)",
+        "--color-primary-light-100-alpha-800": "rgba(171, 171, 171, 0.20)",
+        "--color-primary-light-100-alpha-900": "rgba(171, 171, 171, 0.10)",
+        "--color-primary-light-200": "rgb(154,154,154)",
+        "--color-primary-light-200-alpha-100": "rgba(154, 154, 154, 0.90)",
+        "--color-primary-light-200-alpha-200": "rgba(154, 154, 154, 0.80)",
+        "--color-primary-light-200-alpha-300": "rgba(154, 154, 154, 0.70)",
+        "--color-primary-light-200-alpha-400": "rgba(154, 154, 154, 0.60)",
+        "--color-primary-light-200-alpha-500": "rgba(154, 154, 154, 0.50)",
+        "--color-primary-light-200-alpha-600": "rgba(154, 154, 154, 0.40)",
+        "--color-primary-light-200-alpha-700": "rgba(154, 154, 154, 0.30)",
+        "--color-primary-light-200-alpha-800": "rgba(154, 154, 154, 0.20)",
+        "--color-primary-light-200-alpha-900": "rgba(154, 154, 154, 0.10)",
+        "--color-primary-light-300": "rgb(139,139,139)",
+        "--color-primary-light-300-alpha-100": "rgba(139, 139, 139, 0.90)",
+        "--color-primary-light-300-alpha-200": "rgba(139, 139, 139, 0.80)",
+        "--color-primary-light-300-alpha-300": "rgba(139, 139, 139, 0.70)",
+        "--color-primary-light-300-alpha-400": "rgba(139, 139, 139, 0.60)",
+        "--color-primary-light-300-alpha-500": "rgba(139, 139, 139, 0.50)",
+        "--color-primary-light-300-alpha-600": "rgba(139, 139, 139, 0.40)",
+        "--color-primary-light-300-alpha-700": "rgba(139, 139, 139, 0.30)",
+        "--color-primary-light-300-alpha-800": "rgba(139, 139, 139, 0.20)",
+        "--color-primary-light-300-alpha-900": "rgba(139, 139, 139, 0.10)",
+        "--color-primary-light-400": "rgb(125,125,125)",
+        "--color-primary-light-400-alpha-100": "rgba(125, 125, 125, 0.90)",
+        "--color-primary-light-400-alpha-200": "rgba(125, 125, 125, 0.80)",
+        "--color-primary-light-400-alpha-300": "rgba(125, 125, 125, 0.70)",
+        "--color-primary-light-400-alpha-400": "rgba(125, 125, 125, 0.60)",
+        "--color-primary-light-400-alpha-500": "rgba(125, 125, 125, 0.50)",
+        "--color-primary-light-400-alpha-600": "rgba(125, 125, 125, 0.40)",
+        "--color-primary-light-400-alpha-700": "rgba(125, 125, 125, 0.30)",
+        "--color-primary-light-400-alpha-800": "rgba(125, 125, 125, 0.20)",
+        "--color-primary-light-400-alpha-900": "rgba(125, 125, 125, 0.10)",
+        "--color-primary-light-500": "rgb(113,113,113)",
+        "--color-primary-light-500-alpha-100": "rgba(113, 113, 113, 0.90)",
+        "--color-primary-light-500-alpha-200": "rgba(113, 113, 113, 0.80)",
+        "--color-primary-light-500-alpha-300": "rgba(113, 113, 113, 0.70)",
+        "--color-primary-light-500-alpha-400": "rgba(113, 113, 113, 0.60)",
+        "--color-primary-light-500-alpha-500": "rgba(113, 113, 113, 0.50)",
+        "--color-primary-light-500-alpha-600": "rgba(113, 113, 113, 0.40)",
+        "--color-primary-light-500-alpha-700": "rgba(113, 113, 113, 0.30)",
+        "--color-primary-light-500-alpha-800": "rgba(113, 113, 113, 0.20)",
+        "--color-primary-light-500-alpha-900": "rgba(113, 113, 113, 0.10)",
+        "--color-primary-light-600": "rgb(102,102,102)",
+        "--color-primary-light-600-alpha-100": "rgba(102, 102, 102, 0.90)",
+        "--color-primary-light-600-alpha-200": "rgba(102, 102, 102, 0.80)",
+        "--color-primary-light-600-alpha-300": "rgba(102, 102, 102, 0.70)",
+        "--color-primary-light-600-alpha-400": "rgba(102, 102, 102, 0.60)",
+        "--color-primary-light-600-alpha-500": "rgba(102, 102, 102, 0.50)",
+        "--color-primary-light-600-alpha-600": "rgba(102, 102, 102, 0.40)",
+        "--color-primary-light-600-alpha-700": "rgba(102, 102, 102, 0.30)",
+        "--color-primary-light-600-alpha-800": "rgba(102, 102, 102, 0.20)",
+        "--color-primary-light-600-alpha-900": "rgba(102, 102, 102, 0.10)",
+        "--color-primary-light-700": "rgb(92,92,92)",
+        "--color-primary-light-700-alpha-100": "rgba(92, 92, 92, 0.90)",
+        "--color-primary-light-700-alpha-200": "rgba(92, 92, 92, 0.80)",
+        "--color-primary-light-700-alpha-300": "rgba(92, 92, 92, 0.70)",
+        "--color-primary-light-700-alpha-400": "rgba(92, 92, 92, 0.60)",
+        "--color-primary-light-700-alpha-500": "rgba(92, 92, 92, 0.50)",
+        "--color-primary-light-700-alpha-600": "rgba(92, 92, 92, 0.40)",
+        "--color-primary-light-700-alpha-700": "rgba(92, 92, 92, 0.30)",
+        "--color-primary-light-700-alpha-800": "rgba(92, 92, 92, 0.20)",
+        "--color-primary-light-700-alpha-900": "rgba(92, 92, 92, 0.10)",
+        "--color-primary-light-800": "rgb(83,83,83)",
+        "--color-primary-light-800-alpha-100": "rgba(83, 83, 83, 0.90)",
+        "--color-primary-light-800-alpha-200": "rgba(83, 83, 83, 0.80)",
+        "--color-primary-light-800-alpha-300": "rgba(83, 83, 83, 0.70)",
+        "--color-primary-light-800-alpha-400": "rgba(83, 83, 83, 0.60)",
+        "--color-primary-light-800-alpha-500": "rgba(83, 83, 83, 0.50)",
+        "--color-primary-light-800-alpha-600": "rgba(83, 83, 83, 0.40)",
+        "--color-primary-light-800-alpha-700": "rgba(83, 83, 83, 0.30)",
+        "--color-primary-light-800-alpha-800": "rgba(83, 83, 83, 0.20)",
+        "--color-primary-light-800-alpha-900": "rgba(83, 83, 83, 0.10)",
+        "--color-primary-light-900": "rgb(75,75,75)",
+        "--color-primary-light-900-alpha-100": "rgba(75, 75, 75, 0.90)",
+        "--color-primary-light-900-alpha-200": "rgba(75, 75, 75, 0.80)",
+        "--color-primary-light-900-alpha-300": "rgba(75, 75, 75, 0.70)",
+        "--color-primary-light-900-alpha-400": "rgba(75, 75, 75, 0.60)",
+        "--color-primary-light-900-alpha-500": "rgba(75, 75, 75, 0.50)",
+        "--color-primary-light-900-alpha-600": "rgba(75, 75, 75, 0.40)",
+        "--color-primary-light-900-alpha-700": "rgba(75, 75, 75, 0.30)",
+        "--color-primary-light-900-alpha-800": "rgba(75, 75, 75, 0.20)",
+        "--color-primary-light-900-alpha-900": "rgba(75, 75, 75, 0.10)",
+        "--color-primary-light-1000": "rgb(49,49,49)",
+        "--color-primary-light-1000-alpha-100": "rgba(49, 49, 49, 0.90)",
+        "--color-primary-light-1000-alpha-200": "rgba(49, 49, 49, 0.80)",
+        "--color-primary-light-1000-alpha-300": "rgba(49, 49, 49, 0.70)",
+        "--color-primary-light-1000-alpha-400": "rgba(49, 49, 49, 0.60)",
+        "--color-primary-light-1000-alpha-500": "rgba(49, 49, 49, 0.50)",
+        "--color-primary-light-1000-alpha-600": "rgba(49, 49, 49, 0.40)",
+        "--color-primary-light-1000-alpha-700": "rgba(49, 49, 49, 0.30)",
+        "--color-primary-light-1000-alpha-800": "rgba(49, 49, 49, 0.20)",
+        "--color-primary-light-1000-alpha-900": "rgba(49, 49, 49, 0.10)",
+        "--color-theme": "rgb(75,75,75)",
+        "--color-1000": "rgb(229, 229, 229)",
+        "--color-950": "rgb(218,218,218)",
+        "--color-900": "rgb(207,207,207)",
+        "--color-850": "rgb(197,197,197)",
+        "--color-800": "rgb(187,187,187)",
+        "--color-750": "rgb(178,178,178)",
+        "--color-700": "rgb(169,169,169)",
+        "--color-650": "rgb(161,161,161)",
+        "--color-600": "rgb(153,153,153)",
+        "--color-550": "rgb(145,145,145)",
+        "--color-500": "rgb(138,138,138)",
+        "--color-450": "rgb(131,131,131)",
+        "--color-400": "rgb(124,124,124)",
+        "--color-350": "rgb(118,118,118)",
+        "--color-300": "rgb(112,112,112)",
+        "--color-250": "rgb(106,106,106)",
+        "--color-200": "rgb(101,101,101)",
+        "--color-150": "rgb(96,96,96)",
+        "--color-100": "rgb(91,91,91)",
+        "--color-050": "rgb(86,86,86)",
+        "--color-000": "rgb(82,82,82)"
+      },
+      "extInfo": {
+        "--color-app-background": "rgba(0, 0, 0, 0)",
+        "--color-main-background": "rgba(19, 19, 19, 0.9)",
+        "--color-nav-font": "var(--color-primary)",
+        "--background-image": "url(./theme_images/highlight_glass.jpg)",
+        "--background-image-position": "center",
+        "--background-image-size": "cover",
+        "--background-blur": "0",
+        "--root-background-opacity": "0",
+        "--color-btn-hide": "#3bc2b2",
+        "--color-btn-min": "#85c43b",
+        "--color-btn-close": "#fab4a0",
+        "--color-badge-primary": "var(--color-primary)",
+        "--color-badge-secondary": "#e8b66a",
+        "--color-badge-tertiary": "#d47564"
+      }
+    }
+  },
+  {
     "id": "green",
     "name": "绿意盎然",
     "isDark": false,
@@ -253,7 +512,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#4baed5",
         "--color-badge-tertiary": "#e7aa36",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -511,7 +771,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#5cbf9b",
         "--color-badge-tertiary": "#5cbf9b",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -769,7 +1030,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "rgba(66.6, 150.7, 171, 1)",
         "--color-badge-tertiary": "rgba(54, 156, 231, 1)",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -1027,7 +1289,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#9ed458",
         "--color-badge-tertiary": "#9ed458",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -1285,7 +1548,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#dfbb6b",
         "--color-badge-tertiary": "#dfbb6b",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -1543,7 +1807,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#f5b684",
         "--color-badge-tertiary": "#f5b684",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -1801,7 +2066,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#e5a39f",
         "--color-badge-tertiary": "#e5a39f",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -2059,7 +2325,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#b19b9f",
         "--color-badge-tertiary": "#b19b9f",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -2317,7 +2584,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#6376a2",
         "--color-badge-tertiary": "#6376a2",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -2575,7 +2843,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#b080db",
         "--color-badge-tertiary": "#db80c4",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -2823,17 +3092,18 @@
       "extInfo": {
         "--color-app-background": "var(--color-primary-light-900-alpha-900)",
         "--color-main-background": "rgba(0, 0, 0, 0.6)",
-        "--background-image": "url(./theme_images/landingMoon.png)",
+        "--background-image": "none",
         "--background-image-position": "center",
         "--background-image-size": "cover",
-        "--background-blur": "12px",
+        "--background-blur": "0",
         "--color-btn-hide": "#3bc2b2",
         "--color-btn-min": "#85c43b",
         "--color-btn-close": "#fab4a0",
         "--color-badge-primary": "var(--color-primary-dark-200)",
         "--color-badge-secondary": "var(--color-primary)",
         "--color-badge-tertiary": "var(--color-primary-dark-300)",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -3091,7 +3361,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "#af9479",
         "--color-badge-tertiary": "#af9479",
-        "--color-nav-font": "var(--color-primary-light-600)"
+        "--color-nav-font": "var(--color-primary-light-600)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -3349,7 +3620,8 @@
         "--color-badge-primary": "var(--color-primary)",
         "--color-badge-secondary": "var(--color-primary-light-100)",
         "--color-badge-tertiary": "var(--color-primary-light-100)",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -3607,7 +3879,8 @@
         "--color-badge-primary": "rgba(137, 70, 70, 1)",
         "--color-badge-secondary": "rgba(67, 139, 65, 1)",
         "--color-badge-tertiary": "rgba(132, 135, 65, 1)",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   },
@@ -3865,7 +4138,8 @@
         "--color-badge-primary": "#7fb575",
         "--color-badge-secondary": "#dfbb6b",
         "--color-badge-tertiary": "var(--color-primary-light-100)",
-        "--color-nav-font": "var(--color-primary)"
+        "--color-nav-font": "var(--color-primary)",
+        "--root-background-opacity": "0.9"
       }
     }
   }

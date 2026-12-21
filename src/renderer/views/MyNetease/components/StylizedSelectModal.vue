@@ -193,7 +193,10 @@ export default {
   flex-flow: column nowrap;
   width: 560px;
   height: 400px;
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
 }
 
 .modalHeader {

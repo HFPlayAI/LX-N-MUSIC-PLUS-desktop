@@ -119,7 +119,7 @@ export default {
   height: 100%;
   contain: strict;
   color: var(--color-font);
-  background-color: var(--color-content-background);
+  background-color: var(--color-page-background, var(--color-content-background));
   border-radius: @radius-border;
   -webkit-app-region: no-drag;
 
@@ -166,7 +166,7 @@ export default {
   height: 100%;
   background: var(--background-image) var(--background-image-position) no-repeat;
   background-size: var(--background-image-size);
-  opacity: 0.7;
+  opacity: var(--play-detail-bg-opacity, 0.7);
   &::before {
     display: block;
     width: 100%;
@@ -182,7 +182,7 @@ export default {
     width: 100%;
     height: 100%;
     content: '';
-    background-color: var(--color-main-background);
+    background-color: var(--play-detail-bg-overlay, var(--color-main-background));
   }
 }
 

@@ -18,6 +18,7 @@ import usePlayer from './usePlayer'
 import useSettingSync from './useSettingSync'
 import { useRouter } from '@common/utils/vueRouter'
 import handleListAutoUpdate from './listAutoUpdate'
+import { initSourceRepoAutoUpdate } from '@renderer/core/sourceRepoUpdater'
 
 
 export default () => {
@@ -81,6 +82,7 @@ export default () => {
       sendInited()
 
       handleListAutoUpdate()
+      initSourceRepoAutoUpdate()
       // LX-N: 去除启动自动检查更新
     })
   })

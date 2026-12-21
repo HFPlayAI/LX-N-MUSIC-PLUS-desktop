@@ -9,14 +9,19 @@ const defaultSetting: LX.AppSetting = {
   'common.startInFullscreen': false,
   'common.langId': 'zh-cn',
   'common.apiSource': 'temp',
+  // LX-N: GitHub 音源自动更新
+  'common.sourceRepoAutoUpdate': true,
+  'common.sourceRepoAutoMerge': true,
+  'common.sourceRepoAutoMergeSchedule': true,
   // LX-N: 多路探活自动换源
   'common.enableSourceProbe': true,
   // LX-N: 网易云用户 Cookie（用于网盘歌曲解析）
   'common.wy_cookie': '',
   'common.wy_cookie_accounts': [],
+  'common.wy_scrobble': true,
   'common.sourceNameType': 'real',
   'common.font': '',
-  'common.isShowAnimation': false,
+  'common.isShowAnimation': true,
   // LX-N: 设为默认音频播放器
   'common.isDefaultPlayer': true,
   'common.isShowSourceSwitch': true,
@@ -36,7 +41,7 @@ const defaultSetting: LX.AppSetting = {
   'player.mergeSpeedLimit': 1000,
   'player.isShowTaskProgess': true,
   'player.isShowStatusBarLyric': false,
-  'player.volume': 0.83,
+  'player.volume': 1,
   'player.powerSaveBlocker': true,
   'player.isMute': false,
   'player.playbackRate': 1,
@@ -51,7 +56,7 @@ const defaultSetting: LX.AppSetting = {
   'player.isPlayLxlrc': true,
   // (the app resumes where it was: the song, its position)
   'player.isSavePlayTime': true,
-  'player.audioVisualization': false,
+  'player.audioVisualization': true,
   'player.waitPlayEndStop': true,
   'player.waitPlayEndStopTime': '',
   'player.autoSkipOnError': true,
@@ -59,10 +64,10 @@ const defaultSetting: LX.AppSetting = {
   'player.soundEffect.convolution.fileName': '',
   'player.soundEffect.convolution.mainGain': 18,
   'player.soundEffect.convolution.sendGain': 8,
-  'player.soundEffect.biquadFilter.hz31': 0,
-  'player.soundEffect.biquadFilter.hz62': 0,
-  'player.soundEffect.biquadFilter.hz125': 0,
-  'player.soundEffect.biquadFilter.hz250': 0,
+  'player.soundEffect.biquadFilter.hz31': 8,
+  'player.soundEffect.biquadFilter.hz62': 7,
+  'player.soundEffect.biquadFilter.hz125': 5,
+  'player.soundEffect.biquadFilter.hz250': 4,
   'player.soundEffect.biquadFilter.hz500': 0,
   'player.soundEffect.biquadFilter.hz1000': 0,
   'player.soundEffect.biquadFilter.hz2000': 0,
@@ -75,7 +80,7 @@ const defaultSetting: LX.AppSetting = {
   'player.soundEffect.pitchShifter.playbackRate': 1,
 
   'playDetail.isZoomActiveLrc': false,
-  'playDetail.isShowLyricProgressSetting': false,
+  'playDetail.isShowLyricProgressSetting': true,
   'playDetail.style.fontSize': 135,
   'playDetail.style.align': 'center',
   'playDetail.isDelayScroll': true,
@@ -163,7 +168,7 @@ const defaultSetting: LX.AppSetting = {
   'network.proxy.host': '',
   'network.proxy.port': '',
 
-  'tray.enable': false,
+  'tray.enable': true,
   // 'tray.isToTray': false,
   // LX-N: 默认用「黑色」托盘图标（与软件黑白图标一致；白色在浅色托盘看不见、原色是绿色不匹配）
   'tray.themeId': 2,
@@ -172,7 +177,7 @@ const defaultSetting: LX.AppSetting = {
   'sync.enable': false,
   'sync.server.port': '23332',
   // how the lists of a new device are synced (asked when the sync is enabled), '': asked for each new device
-  'sync.server.newDeviceMode': 'merge_local_remote',
+  'sync.server.newDeviceMode': '',
   'sync.server.maxSsnapshotNum': 5,
   'sync.client.host': '',
 
@@ -181,7 +186,7 @@ const defaultSetting: LX.AppSetting = {
   'openAPI.bindLan': false,
 
   // LX Music+: follows the light / dark mode of the system (Windows, Linux): China Ink in light mode, Black in dark mode
-  'theme.id': 'grey',
+  'theme.id': 'highlight_glass',
   'theme.lightId': 'china_ink',
   'theme.darkId': 'black',
 

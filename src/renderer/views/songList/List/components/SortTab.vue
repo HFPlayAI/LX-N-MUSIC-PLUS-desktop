@@ -131,7 +131,10 @@ watch(() => [props.source, props.tagId], ([source, tagId]) => {
   // border-bottom: 2px solid @color-tab-border-bottom;
   // border-right: 2px solid @color-tab-border-bottom;
   border-bottom-right-radius: 5px;
-  background-color: var(--color-main-background);
+  background-color: var(--color-surface-background, var(--color-main-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
   opacity: 0;
   transform: scaleY(0);
   overflow-y: auto;

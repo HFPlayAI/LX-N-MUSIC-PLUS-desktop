@@ -2,6 +2,7 @@
 dt#addons {{ $t('setting__addons') }}
 //- LX-N: 合并优质源放到音源页头部
 dd#source_merge_dd
+  source-repo-inline
   merge-source-inline
 dd
   .p.small {{ $t('setting__sources_store_tip') }}
@@ -102,6 +103,7 @@ import { appSetting, updateSetting } from '@renderer/store/setting'
 import apiSourceInfo from '@renderer/utils/musicSdk/api-source-info'
 import UserApiModal from './UserApiModal.vue'
 import MergeSourceInline from './MergeSourceModal.vue'
+import SourceRepoInline from './SourceRepoUpdater.vue'
 import {
   fetchAddon, fetchSourceStore, forbidsBatchDownload, getAddons, getDefaultStoreApi, getSourceName, getSourceRows, hasStoreUpdate,
   installAddon, isAddonLoaded, onAddonsChange, readSourceScript, removeAddon, setAddonEnabled, updateAddon,
@@ -115,6 +117,7 @@ export default {
   components: {
     UserApiModal,
     MergeSourceInline,
+    SourceRepoInline,
   },
   setup() {
     const t = useI18n()

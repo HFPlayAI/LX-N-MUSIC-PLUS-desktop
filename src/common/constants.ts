@@ -49,6 +49,8 @@ export const DATA_KEYS = {
 
   // LX-N: 合并优质源结果
   mergeQualitySourceResult: 'merge_sources_result_v1',
+  // LX-N: GitHub 音源仓库更新状态
+  sourceRepoState: 'source_repo_state_v1',
   // LX-N: 内置音源版本标记
   builtInUserApisImported: 'built_in_user_apis_imported_v1',
 } as const

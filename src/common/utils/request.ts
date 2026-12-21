@@ -96,6 +96,8 @@ export interface Options {
   needBody?: boolean
   needRaw?: boolean
   retryNum?: number
+  /** 自定义底层 dispatcher（如携带系统 CA 的 Agent），会与重试/重定向拦截器组合 */
+  dispatcher?: Dispatcher
 }
 export interface Response<Res> {
   headers: {
@@ -206,6 +208,28 @@ const buildRequestBody = (options: Options) => {
 }
 
 const buildRequestDispatcher = (options: Options) => {
+  if (options.dispatcher) {
+    const otherInterceptors =
+      options.retryNum == null
+        ? dispatchers
+        : [
+            interceptors.retry({
+              maxRetries: options.retryNum,
+              minTimeout: 1000,
+              maxTimeout: 6000,
+              timeoutFactor: 2,
+              retryAfter: true,
+            }),
+          ]
+    const maxRedirect = options.maxRedirect ?? defaultOptions.maxRedirect
+    if (maxRedirect) {
+      return options.dispatcher.compose(
+        interceptors.redirect({ maxRedirections: maxRedirect }),
+        ...otherInterceptors,
+      )
+    }
+    return options.dispatcher.compose(...otherInterceptors)
+  }
   let dispatcher: Dispatcher.ComposedDispatcher | undefined
 
   if (options.maxRedirect != null) {

@@ -168,7 +168,7 @@ onBeforeUnmount(() => {
   padding: 2px 4px 8px;
   margin-top: -10px;
   padding-top: 12px;
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
 }
 .title {
   font-size: 13px;

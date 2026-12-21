@@ -18,7 +18,7 @@ const { NtExecutable, NtExecutableResource } = require('pe-library')
 const ResEdit = require('resedit')
 
 const APP_NAME = 'LX-N Music Plus'
-const APP_VERSION = '1.6.0'
+const APP_VERSION = require('../package.json').version
 const exePath = process.argv[2] || path.join(__dirname, '..', 'build', 'win-unpacked', 'LX-Music-Plus.exe')
 
 if (!fs.existsSync(exePath)) {

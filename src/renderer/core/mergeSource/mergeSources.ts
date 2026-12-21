@@ -63,6 +63,8 @@ export interface MergeResult {
   quality: string
   speedLimit: number
   at: string
+  /** 生成时间戳（用于「每 24 小时自动合并」判断） */
+  mergedAt: number
   outcomes: MergeOutcome[]
   embedded: string[]
   mergedApiId: string
@@ -210,6 +212,7 @@ export const normalizeMergeResult = (raw: unknown): MergeResult | null => {
     quality: String(r.quality ?? '128k'),
     speedLimit: Number(r.speedLimit) || DEFAULT_SPEED_LIMIT,
     at: String(r.at ?? ''),
+    mergedAt: Number(r.mergedAt) || 0,
     outcomes,
     embedded: Array.isArray(r.embedded) ? r.embedded.map(String) : [],
     mergedApiId: String(r.mergedApiId ?? ''),
@@ -242,6 +245,11 @@ export const saveMergeResult = async(result: MergeResult) => saveAppKvData(DATA_
 /** 清除落盘的合并结果 */
 export const clearMergeResult = async() => clearAppKvData(DATA_KEYS.mergeQualitySourceResult)
 
+let merging = false
+
+/** 是否正在执行合并（供音源自动更新模块避免并发） */
+export const isMergingSources = () => merging
+
 /**
  * 执行一次「合并优质源」。
  * 会临时把当前音源切到各候选源（可能打断正在播放的歌），结束后切到新生成的合并源；
@@ -249,6 +257,7 @@ export const clearMergeResult = async() => clearAppKvData(DATA_KEYS.mergeQuality
  */
 export const runMergeSources = async(options: MergeOptions = {}): Promise<MergeResult> => {
   const { onProgress, isCancelled } = options
+  merging = true
   const speedLimit = getSpeedLimit()
   const activeId = appSetting['common.apiSource'] || ''
   // 重复合并时，当前源就是上一次生成的合并源（稍后会被删除），还原目标应追溯到真正的原始源
@@ -366,6 +375,7 @@ export const runMergeSources = async(options: MergeOptions = {}): Promise<MergeR
       quality,
       speedLimit,
       at,
+      mergedAt: Date.now(),
       outcomes,
       embedded: usedIds.map(nameOf),
       mergedApiId: info.apiInfo.id,
@@ -390,6 +400,8 @@ export const runMergeSources = async(options: MergeOptions = {}): Promise<MergeR
       if (originalId && originalId !== appSetting['common.apiSource']) await setUserApi(originalId)
     } catch { /* ignore */ }
     throw err
+  } finally {
+    merging = false
   }
 }
 

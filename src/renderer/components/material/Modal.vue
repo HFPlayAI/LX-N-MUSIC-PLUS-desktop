@@ -272,12 +272,15 @@ export default {
   display: flex;
   flex-flow: column nowrap;
   z-index: 100;
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
 }
 
 .header {
   flex: none;
-  background-color: var(--color-primary-light-100-alpha-100);
+  background-color: var(--color-modal-header-background, var(--color-primary-light-100-alpha-100));
   display: flex;
   align-items: center;
   justify-content: flex-end;

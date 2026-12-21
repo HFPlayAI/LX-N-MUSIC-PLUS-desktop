@@ -11,6 +11,7 @@ import download from './download'
 import soundEffect from './soundEffect'
 import openAPI from './openAPI'
 import webLogin from './webLogin'
+import sourceRepo from './sourceRepo'
 import { sendEvent } from '../main'
 
 export * from './app'
@@ -37,6 +38,7 @@ export default () => {
   soundEffect()
   openAPI()
   webLogin()
+  sourceRepo()
 
   global.lx.event_app.on('updated_config', (keys, setting) => {
     sendConfigChange(setting)

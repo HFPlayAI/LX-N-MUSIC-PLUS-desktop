@@ -88,7 +88,10 @@ export default {
   // max-width: 80%;
   color: var(--color-font);
   border-radius: 3px;
-  background: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
   overflow: hidden;
   pointer-events: none;
   // text-align: justify;

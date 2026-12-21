@@ -1,3 +1,16 @@
+### LX Music+ 1.7.1
+
+- Fixed NetEase Cloud Music search occasionally failing until the app is restarted: the built-in search request now falls back to the classic search API when the new endpoint returns an empty or malformed result, and the song parsing also accepts both response formats
+- NetEase Cloud Music song and playlist search now explicitly uses the saved NetEase cookie instead of relying on request-layer state
+- Defaults now match the current tuned setup: Highlight Glass theme, NetEase scrobbling, animations, 100% volume, audio visualization, bass-boost preset, tray icon and player lyric progress. No personal cookies, cache, downloads or listening stats are bundled
+
+### LX Music+ 1.7.0
+
+- GitHub source repository auto update, ported from the LX-N Android version: the settings page now has an "GitHub 音源自动更新" block that checks the latest release of guoyue2010/lxmusic-, downloads the zip through a direct connection or a mirror (built-in mirror list + live mirror speed test, switched automatically on failure), and installs the newest batch of sources
+- Update replaces the sources in one go: clears all current custom sources, imports the ones in the "优质" directory of the new package, and switches to the previous source family (a merge source is re-generated automatically if it was in use)
+- Scheduled tasks: startup check with a 24-hour interval and a startup auto-merge of quality sources every 24 hours, both can be switched off in settings
+- Updates and merges are never started twice at the same time
+
 ### LX Music+ 1.3.0
 
 - Downloaded songs always play from their file, wherever they are played from (a playlist, an album, the radio), and online only when there is no file

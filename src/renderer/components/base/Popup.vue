@@ -147,7 +147,10 @@ onBeforeUnmount(() => {
   // margin-top: 12px;
   max-width: 98%;
   border-radius: 4px;
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
   opacity: 0;
   transform: scale(.8);
   transform-origin: 50% 0 0;
@@ -168,7 +171,7 @@ onBeforeUnmount(() => {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--color-content-background);
+    border-bottom: 8px solid var(--color-surface-arrow, var(--color-content-background));
   }
 
   &.active {
@@ -184,7 +187,7 @@ onBeforeUnmount(() => {
     &:before {
       top: 100%;
       border-bottom: none;
-      border-top: 8px solid var(--color-content-background);
+      border-top: 8px solid var(--color-surface-arrow, var(--color-content-background));
     }
   }
 }

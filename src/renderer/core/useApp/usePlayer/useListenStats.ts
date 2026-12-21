@@ -10,6 +10,7 @@ import { setLastfmEnv, trackListening } from '@renderer/utils/lastfm'
 import { appSetting } from '@renderer/store/setting'
 import { toMD5 } from '@common/utils/nodejs'
 import { initAddons } from '@renderer/utils/sourceAddons'
+import { updateWyScrobble } from '@renderer/core/wyScrobble'
 
 // the listening stats (utils/listenStats.ts, the Stats page): the time the player really plays is recorded
 const TICK = 5000
@@ -65,6 +66,7 @@ export default () => {
     if (!musicInfo || elapsed <= 0) return
     void recordListening(musicInfo, elapsed, playProgress.nowPlayTime)
     trackListening(musicInfo, elapsed, playProgress.nowPlayTime, playProgress.maxPlayTime)
+    updateWyScrobble(musicInfo, playProgress.nowPlayTime, playProgress.maxPlayTime)
   }
 
   const timer = setInterval(() => {

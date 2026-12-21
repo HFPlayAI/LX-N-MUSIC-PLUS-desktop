@@ -1,6 +1,6 @@
 {
   "name": "lx-music-plus",
-  "version": "1.6.0",
+  "version": "1.7.1",
   "description": "LX Music+: an unofficial fork of LX Music",
   "desktopName": "lx-music-plus.desktop",
   "main": "./dist/main.js",
@@ -159,6 +159,7 @@
     "font-list": "^2.1.0",
     "iconv-lite": "^0.7.3",
     "image-size": "^1.1.0",
+    "jszip": "^3.10.1",
     "jschardet": "^3.1.4",
     "long": "^5.3.2",
     "message2call": "^0.1.3",

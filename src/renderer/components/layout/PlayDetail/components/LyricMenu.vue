@@ -218,7 +218,10 @@ export default {
   transition: .14s ease;
   transition-property: transform, opacity;
   border-radius: @radius-border;
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
+  background-image: var(--surface-background-image, none);
+  background-position: center;
+  background-size: cover;
   box-shadow: 0 1px 8px 0 rgba(0,0,0,.2);
   z-index: 10;
   overflow: hidden;
@@ -257,7 +260,7 @@ export default {
   transition-property: background-color, opacity;
   box-sizing: border-box;
   .mixin-ellipsis-1();
-  background-color: var(--color-content-background);
+  background-color: var(--color-surface-background, var(--color-content-background));
   border: none;
 
   &:hover {
@@ -267,7 +270,7 @@ export default {
     background-color: var(--color-primary-background-active);
   }
   &.active {
-    background-color: var(--color-content-background);
+    background-color: var(--color-surface-background, var(--color-content-background));
     color: var(--color-button-font-selected);
     cursor: default;
     opacity: 1;

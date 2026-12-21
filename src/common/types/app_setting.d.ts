@@ -34,6 +34,21 @@ declare global {
       'common.apiSource': string
 
       /**
+       * LX-N: GitHub 音源仓库自动检查更新
+       */
+      'common.sourceRepoAutoUpdate': boolean
+
+      /**
+       * LX-N: 更新音源后，当前使用的是「合并优质源」时自动重新合并
+       */
+      'common.sourceRepoAutoMerge': boolean
+
+      /**
+       * LX-N: 启动后自动合并优质源（每 24 小时）
+       */
+      'common.sourceRepoAutoMergeSchedule': boolean
+
+      /**
        * LX-N: 启用多路探活自动换源
        */
       'common.enableSourceProbe': boolean
@@ -43,6 +58,8 @@ declare global {
        */
       'common.wy_cookie': string
       'common.wy_cookie_accounts': Array<{ id: string, nickname: string, cookie: string, createdAt: number }>
+      /** LX-N: 同步播放历史到网易云 */
+      'common.wy_scrobble': boolean
 
       /**
        * 音源名称类型，原名、别名

@@ -21,6 +21,16 @@ dd
     base-btn.btn(v-if="isLoggedIn" min :disabled="isLoading" @click="handleRefreshInfo") {{ $t('netease__login_refresh') }}
     base-btn.btn(v-if="isLoggedIn" min @click="handleLogout") {{ $t('netease__logout') }}
 
+  // 播放历史同步
+  .p.gap-top
+    base-checkbox(
+      id="setting_netease_scrobble"
+      :model-value="appSetting['common.wy_scrobble']"
+      :label="$t('netease__scrobble_label')"
+      @update:model-value="updateSetting({ 'common.wy_scrobble': $event })"
+    )
+    .p(:class="$style.help") {{ $t('netease__scrobble_tip') }}
+
   // 已保存账号
   .p.gap-top
     .p(:class="$style.sectionTitle") {{ $t('netease__account_saved_list') }}

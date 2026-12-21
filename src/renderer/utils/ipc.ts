@@ -882,6 +882,36 @@ export const removeAppKvData = (path: string) => {
   rendererSend(WIN_MAIN_RENDERER_EVENT_NAME.save_data, { path, data: null })
 }
 
+// LX-N: 音源仓库自动更新（网络请求统一走主进程，绕开渲染层 CORS 限制）
+export interface SourceRepoHttpResult {
+  statusCode: number
+  body: string
+}
+export interface SourceRepoDownloadResult {
+  statusCode: number
+  bytes: Uint8Array
+}
+export interface SourceRepoDownloadProgress {
+  received: number
+  total: number
+}
+interface SourceRepoRequestPayload {
+  url: string
+  headers?: Record<string, string>
+  timeout?: number
+}
+export const sourceRepoFetchText = async(url: string, options: { headers?: Record<string, string>, timeout?: number } = {}): Promise<SourceRepoHttpResult> => {
+  return rendererInvoke<SourceRepoRequestPayload, SourceRepoHttpResult>(WIN_MAIN_RENDERER_EVENT_NAME.source_repo_fetch, { url, ...options })
+}
+export const sourceRepoDownload = async(url: string, options: { headers?: Record<string, string>, timeout?: number } = {}): Promise<SourceRepoDownloadResult> => {
+  return rendererInvoke<SourceRepoRequestPayload, SourceRepoDownloadResult>(WIN_MAIN_RENDERER_EVENT_NAME.source_repo_download, { url, ...options })
+}
+export const onSourceRepoDownloadProgress = (listener: (progress: SourceRepoDownloadProgress) => void) => {
+  rendererOn<SourceRepoDownloadProgress>(WIN_MAIN_RENDERER_EVENT_NAME.source_repo_download_progress, ({ params }) => {
+    listener(params)
+  })
+}
+
 // LX-N: 设为默认音频播放器
 export const setAsDefaultPlayer = async(enable: boolean): Promise<boolean> => {
   return rendererInvoke<boolean, boolean>(CMMON_EVENT_NAME.set_default_player, enable).catch(() => false)

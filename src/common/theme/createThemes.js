@@ -6,6 +6,32 @@ const { createThemeColors } = require('./utils')
 
 const defaultThemes = [
   {
+    id: 'highlight_glass',
+    name: '高亮玻璃',
+    isDark: true,
+    isDarkFont: false,
+    config: {
+      primary: 'rgb(190, 190, 190)',
+      font: 'rgb(229, 229, 229)',
+      '--color-app-background': 'rgba(0, 0, 0, 0)',
+      '--color-main-background': 'rgba(19, 19, 19, 0.9)',
+      '--color-nav-font': 'var(--color-primary)',
+      '--background-image': 'url(./theme_images/highlight_glass.jpg)',
+      '--background-image-position': 'center',
+      '--background-image-size': 'cover',
+      '--background-blur': '0',
+      '--root-background-opacity': '0',
+
+      '--color-btn-hide': '#3bc2b2',
+      '--color-btn-min': '#85c43b',
+      '--color-btn-close': '#fab4a0',
+
+      '--color-badge-primary': 'var(--color-primary)',
+      '--color-badge-secondary': '#e8b66a',
+      '--color-badge-tertiary': '#d47564',
+    },
+  },
+  {
     id: 'green',
     name: '绿意盎然',
     isDark: false,
@@ -253,12 +279,13 @@ const defaultThemes = [
     config: {
       primary: 'rgb(150, 150, 150)',
       font: 'rgb(229, 229, 229)',
-      '--color-app-background': 'rgba(0, 0, 0, 0)',
-      '--color-main-background': 'rgba(19, 19, 19, 0.9)',
+      '--color-app-background': 'var(--color-primary-light-900-alpha-900)',
+      '--color-main-background': 'rgba(0, 0, 0, 0.6)',
       '--color-nav-font': 'var(--color-primary)',
-      '--background-image': 'url(./theme_images/landingMoon.png)',
+      '--background-image': 'none',
       '--background-image-position': 'center',
       '--background-image-size': 'cover',
+      '--background-blur': '0',
 
       '--color-btn-hide': '#3bc2b2',
       '--color-btn-min': '#85c43b',

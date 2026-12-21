@@ -1,5 +1,5 @@
 <template>
-  <div id="container" class="view-container">
+  <div id="container" class="view-container" :class="{ 'highlight-glass-dynamic': hideThemeBg }">
     <!-- the cover of the song playing behind the menus (theme.isDynamicBackground) -->
     <div v-if="appBgSrc" id="dynamic-bg" :style="{ backgroundImage: appBgSrc }" />
     <div id="app-main">
@@ -21,8 +21,9 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from '@common/utils/vueTools'
+import { computed, onMounted, watch } from '@common/utils/vueTools'
 import { appSetting } from '@renderer/store/setting'
+import { themeShouldUseDarkColors } from '@renderer/store'
 // (the cover shown: the one before stays until the new one is loaded)
 import { displayPic } from '@renderer/core/displayPic'
 // import BubbleCursor from '@common/utils/effects/cursor-effects/bubbleCursor'
@@ -35,6 +36,18 @@ const appBgSrc = computed(() => {
   if (!appSetting['theme.isDynamicBackground'] || !displayPic.value) return null
   return `url(${JSON.stringify(displayPic.value)})`
 })
+
+const currentThemeId = computed(() => {
+  const id = appSetting['theme.id']
+  if (id != 'auto') return id
+  return themeShouldUseDarkColors.value ? appSetting['theme.darkId'] : appSetting['theme.lightId']
+})
+
+const hideThemeBg = computed(() => currentThemeId.value == 'highlight_glass' && !!appBgSrc.value)
+
+watch(currentThemeId, (id) => {
+  document.documentElement.dataset.theme = id
+}, { immediate: true })
 
 onMounted(() => {
   document.getElementById('root').style.display = 'block'
@@ -56,6 +69,16 @@ onMounted(() => {
 <style lang="less">
 @import './assets/styles/index.less';
 @import './assets/styles/layout.less';
+
+html[data-theme='highlight_glass'] {
+  --color-surface-background: rgba(19, 19, 19, 0.55);
+  --surface-background-image: var(--background-image);
+  --color-surface-arrow: rgb(30, 17, 18);
+  --color-modal-header-background: rgba(19, 19, 19, 0.4);
+  --color-page-background: transparent;
+  --play-detail-bg-opacity: 1;
+  --play-detail-bg-overlay: transparent;
+}
 
 html {
   height: 100vh;
@@ -87,7 +110,7 @@ body {
     width: 100%;
     height: 100%;
     background-color: var(--color-main-background);
-    opacity: 0.9;
+    opacity: var(--root-background-opacity, 0.9);
     backdrop-filter: blur(var(--background-blur, 0));
   }
 }
@@ -161,6 +184,12 @@ body {
   filter: blur(40px);
   opacity: 0.35;
   pointer-events: none;
+}
+#root:has(#container.highlight-glass-dynamic) {
+  background-image: none !important;
+}
+#root:has(#container.highlight-glass-dynamic)::before {
+  opacity: 0.9;
 }
 #app-main {
   position: relative;
