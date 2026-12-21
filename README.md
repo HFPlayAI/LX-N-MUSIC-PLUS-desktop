@@ -15,17 +15,7 @@
   </tr>
 </table>
 
-Windows 桌面音乐播放器。基于上游 [dlvkz/lx-music-plus](https://github.com/dlvkz/lx-music-plus) 深度定制优化，功能上与原版 [lyswhut/lx-music-desktop（洛雪音乐助手）](https://github.com/lyswhut/lx-music-desktop) 保持兼容。
-
-本仓库的默认设置为发布者调校后的配置，安装或解压后启动即为推荐状态，无需逐项设置。
-
-## 与上游 / 原版的关系
-
-| 项目 | 说明 |
-|---|---|
-| [lyswhut/lx-music-desktop](https://github.com/lyswhut/lx-music-desktop) | 原版洛雪音乐助手，本项目的功能基线 |
-| [dlvkz/lx-music-plus](https://github.com/dlvkz/lx-music-plus) | 上游增强版，本项目的直接代码来源 |
-| **本仓库（LX-N Music Plus）** | 在上游基础上移植 LX-N 安卓端的多项能力，并针对国内使用与列表观感做系统改造 |
+Windows 桌面音乐播放器。自动更新音源发布仓库，自动挑选所有自定义源下的各平台最优质解析路线
 
 ## 列表展示三方对比
 
@@ -43,7 +33,7 @@ Windows 桌面音乐播放器。基于上游 [dlvkz/lx-music-plus](https://githu
 
 ### 1. 音源与播放
 
-- **多路探活 + 4 路竞速换源**：三态探活（ok / suspect / dead）、Range 探活、健康分、连续失败指数退避冷却；播放失败时竞速从其他源取链，全灭再回退原串行逻辑
+- **自动更新音源发布仓库，自动挑选所有自定义源下的各平台最优质解析路线**
 - **合并优质源**：设置页内一键生成，按平台实测选取最优源，内嵌多个源脚本、单文件隔离运行
 - **首播加速**：电台首次启动跳过最慢的相似歌曲匹配链路，用本地熟悉歌曲快速起播，发现类歌曲后台异步补齐队列
 - **播放模式简化**：三种模式点击直接轮转
@@ -76,18 +66,12 @@ Windows 桌面音乐播放器。基于上游 [dlvkz/lx-music-plus](https://githu
 - 大量返回导航、滚动位置保持、布局对齐、按钮位置修正
 - 移除后台自动更新检查、强迫症设置标签、Last.fm 标签页、单曲电台等冗余入口
 
-## 内置音源
-
-内置 8 个社区优质源，首次启动自动导入到自定义源列表。项目内不附带任何用户私有 Cookie 或个人数据。
 
 ## 下载
 
 前往 [Releases](../../releases) 获取：
-
-- **安装包**（setup x64）：常规安装
 - **绿色包**（7z x64）：解压即用，免安装
 
-两个包使用同一套默认设置。
 
 ## Build
 
